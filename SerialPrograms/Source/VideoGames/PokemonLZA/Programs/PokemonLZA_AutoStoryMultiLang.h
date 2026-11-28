@@ -237,6 +237,10 @@ protected:
     //  Quiet times set by Auto Story for the dialogs inside one of
     //  its steps. Checked before story_dialog.json. Empty in Auto Story.
     std::map<std::string, Milliseconds> m_quiet_overrides;
+    //  clear_dialogs(): no HUD and no dialog for this long counts as the
+    //  overworld (the HUD is there but not recognized). "no_hud_wait" of a
+    //  story step in story_flow.json; 30 s otherwise.
+    std::chrono::seconds m_no_hud_wait = std::chrono::seconds(30);
 
     //  OCR language for the chosen game language (both Spanish -> Spanish).
     Language ocr_language() const;

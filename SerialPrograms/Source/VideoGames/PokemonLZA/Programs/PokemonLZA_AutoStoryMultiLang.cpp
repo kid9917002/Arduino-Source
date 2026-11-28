@@ -2008,14 +2008,14 @@ void AutoStoryMultiLang::clear_dialogs(
         }
         CutsceneLetterboxDetector letterbox;
         if (m_hud_expected && !hud && !is_black(snapshot, 80, 40) &&
-            current_time() - last_dialog >= std::chrono::seconds(30) &&
+            current_time() - last_dialog >= m_no_hud_wait &&
             !letterbox.detect(snapshot)
         ){
             //  After the starter, the scenes without the HUD are cutscenes
             //  that cannot be skipped (videos are skipped by the + recorded in
             //  the macros), so + is not pressed here. If nothing changes for
             //  30 s, the HUD is there but was not recognized.
-            env.log("No HUD and no dialog for 30 s: treating this screen as the overworld.", COLOR_RED);
+            env.log("No HUD and no dialog for " + std::to_string(m_no_hud_wait.count()) + " s: treating this screen as the overworld.", COLOR_RED);
             hud_fallback = true;
             last_activity = current_time();
             continue;
@@ -3739,7 +3739,7 @@ const char* DEFAULT_STORY_FLOW =
     R"JSON(        { "id": "ZA-05-4 Room 202", "macro": "ZA-05-4-Z飯店-走進202客房.json" },)JSON" "\n"
     R"JSON(        { "id": "ZA-05-5 To the bed", "macro": "ZA-05-5-Z飯店-202房間走向床邊.json" },)JSON" "\n"
     R"JSON(        { "id": "ZA-05-6 To the door", "macro": "ZA-05-6-Z飯店-202房間走向房門.json" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-05-7 night", "story": { "before": 10, "after": 10, "quiet": 1200 }, "start": "hotel-night" },)JSON" "\n"
+    R"JSON(        { "id": "ZA-05-7 night", "story": { "before": 10, "after": 10, "quiet": 1200, "no_hud_wait": 60 }, "start": "hotel-night" },)JSON" "\n"
     R"JSON(        { "id": "ZA-05-8 Next morning", "macro": "ZA-05-8-Z飯店-隔天早上起床.json", "start": "hotel-morning" },)JSON" "\n"
     R"JSON(        { "id": "ZA-05-9 roll tutorial", "story": { "before": 10, "after": 10, "quiet": 1200 }, "start": "roll-tutorial" },)JSON" "\n"
     R"JSON(        { "id": "ZA-05-10 To the hotel door", "macro": "ZA-05-10-Z飯店-翻滾教學結束走向ZA飯店門口.json", "start": "leave-hotel" },)JSON" "\n"
@@ -4349,10 +4349,14 @@ void AutoStory::run_flow_step(
         Milliseconds quiet(story->get_integer_default("quiet", 4000));
         bool press_first = story->get_boolean_default("press_first", true);
         std::chrono::seconds max_wait(story->get_integer_default("max_wait", 20));
+        //  "no_hud_wait": a scene with long pauses between its dialogs
+        //  (ZA-05-7 night on a Switch 1: over 30 s) needs more.
+        m_no_hud_wait = std::chrono::seconds(story->get_integer_default("no_hud_wait", 30));
         env.log(
             "Story dialog " + id + " (story_flow.json): before " + std::to_string(before.count()) +
             " ms, after " + std::to_string(after.count()) +
-            " ms, quiet " + std::to_string(quiet.count()) + " ms"
+            " ms, quiet " + std::to_string(quiet.count()) + " ms, no HUD wait " +
+            std::to_string(m_no_hud_wait.count()) + " s"
         );
         context.wait_for_all_requests();
         context.wait_for(before);
@@ -4368,6 +4372,7 @@ void AutoStory::run_flow_step(
     m_quest_icon_expected = false;
     m_battle_challenge_expected = false;
     m_quiet_overrides.clear();
+    m_no_hud_wait = std::chrono::seconds(30);
 }
 
 
