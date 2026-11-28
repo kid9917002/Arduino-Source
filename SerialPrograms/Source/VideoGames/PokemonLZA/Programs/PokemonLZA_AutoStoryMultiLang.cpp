@@ -1099,7 +1099,8 @@ void AutoStoryMultiLang::catch_wild_pokemon(
 
 std::pair<double, double> AutoStoryMultiLang::navigate_by_minimap(
     SingleSwitchProgramEnvironment& env, ProControllerContext& context,
-    const std::string& name, double target_x, double target_y, double tolerance
+    const std::string& name, double target_x, double target_y, double tolerance,
+    bool stop_on_a_prompt
 ){
     env.log("Navigating to " + name + " by the minimap.");
     env.console.overlay().add_log("Go to " + name);
@@ -1133,6 +1134,38 @@ std::pair<double, double> AutoStoryMultiLang::navigate_by_minimap(
         return false;
     };
 
+    //  The same, but a position far from the last one is a wrong marker
+    //  read (near the Wild Zone gate the reading flipped between two spots
+    //  0.07 apart, and the player walked back and forth). One step moves at
+    //  most ~0.025, so a bigger jump is read again; three in a row are taken.
+    bool have_last = false;
+    double last_x = 0;
+    double last_y = 0;
+    int jumps = 0;
+    auto read_checked = [&](double& x, double& y, double& heading) -> bool{
+        for (int c = 0; c < 3; c++){
+            if (!read_state(x, y, heading)){
+                return false;
+            }
+            double jump = std::sqrt((x - last_x) * (x - last_x) + (y - last_y) * (y - last_y));
+            if (!have_last || jump <= 0.03 || ++jumps >= 3){
+                have_last = true;
+                last_x = x;
+                last_y = y;
+                jumps = 0;
+                return true;
+            }
+            env.log(
+                "Minimap reading jumped to (" + std::to_string(x) + ", " + std::to_string(y) +
+                "): reading it again.", COLOR_RED
+            );
+            context.wait_for(300ms);
+        }
+        x = last_x;
+        y = last_y;
+        return true;
+    };
+
     double speed = 0.00002;     //  frame widths per ms of walking (re-measured)
     double stick_x = 0;
     double stick_y = 1;
@@ -1143,7 +1176,7 @@ std::pair<double, double> AutoStoryMultiLang::navigate_by_minimap(
         double x = 0;
         double y = 0;
         double heading = 0;
-        if (!read_state(x, y, heading)){
+        if (!read_checked(x, y, heading)){
             read_failures++;
             env.log("Unable to read the minimap. Stepping the same way.", COLOR_RED);
             if (read_failures > 8){
@@ -1171,6 +1204,17 @@ std::pair<double, double> AutoStoryMultiLang::navigate_by_minimap(
             env.console.overlay().add_log("At " + name);
             return {stick_x, stick_y};
         }
+        //  The gate: its "A Leave" prompt shows up a bit before the spot
+        //  (0.005 away on a Switch 1, just over the tolerance, and the next
+        //  step ran past the gate). Near the target, the prompt is enough.
+        if (stop_on_a_prompt && distance < 0.02){
+            ButtonDetector prompt(COLOR_RED, ButtonType::ButtonA, ImageFloatBox(0.25, 0.0, 0.5, 0.85));
+            if (prompt.detect(env.console.video().snapshot())){
+                env.log("A prompt at " + name + " (distance " + std::to_string(distance) + "). Stopping here.", COLOR_BLUE);
+                env.console.overlay().add_log("At " + name);
+                return {stick_x, stick_y};
+            }
+        }
 
         //  Bearing to the target (0 = north, clockwise), then relative to
         //  the camera. Up on the left stick walks the way the camera faces.
@@ -1186,13 +1230,18 @@ std::pair<double, double> AutoStoryMultiLang::navigate_by_minimap(
 
         double push_ms = stuck > 0 ? 500.0 : distance / speed * 0.7;
         push_ms = std::max(150.0, std::min(push_ms, 1200.0));
+        //  Close to the target: short steps, so a wrong speed estimate (a
+        //  Switch 1 walks a bit differently) does not run past it.
+        if (distance < 0.012){
+            push_ms = std::min(push_ms, 400.0);
+        }
         pbf_move_left_joystick(context, {stick_x, stick_y}, Milliseconds((int64_t)push_ms), 300ms);
 
         //  How far did that get us?
         double new_x = 0;
         double new_y = 0;
         double new_heading = 0;
-        if (read_state(new_x, new_y, new_heading)){
+        if (read_checked(new_x, new_y, new_heading)){
             double moved = std::sqrt((new_x - x) * (new_x - x) + (new_y - y) * (new_y - y));
             if (moved < 0.0015 && push_ms >= 300){
                 stuck++;
@@ -4111,7 +4160,7 @@ void AutoStory::run_flow_action(
     if (action == "leave_wild_zone"){
         send_program_status_notification(env, NOTIFICATION_STATUS_UPDATE, "Leaving Wild Zone 1.");
         std::pair<double, double> stick = navigate_by_minimap(
-            env, context, "Gate", GATE_SPOT_X, GATE_SPOT_Y, 0.004
+            env, context, "Gate", GATE_SPOT_X, GATE_SPOT_Y, 0.004, true
         );
         const ImageFloatBox PROMPT_BOX(0.25, 0.0, 0.5, 0.85);
         for (int c = 0; c < 3; c++){

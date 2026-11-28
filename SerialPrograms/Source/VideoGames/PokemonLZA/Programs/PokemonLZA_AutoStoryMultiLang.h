@@ -205,7 +205,8 @@ protected:
     //  Throws if it cannot get there.
     std::pair<double, double> navigate_by_minimap(
         SingleSwitchProgramEnvironment& env, ProControllerContext& context,
-        const std::string& name, double target_x, double target_y, double tolerance
+        const std::string& name, double target_x, double target_y, double tolerance,
+        bool stop_on_a_prompt = false
     );
 
     //  Press A on the "A 離開" prompt at the Wild Zone gate.
