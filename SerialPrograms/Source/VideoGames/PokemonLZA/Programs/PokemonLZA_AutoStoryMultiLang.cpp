@@ -1626,7 +1626,11 @@ bool mission_banner(const ImageViewRGB32& screen){
     size_t x1 = (size_t)(0.8 * width);
     for (double ry : ROWS){
         size_t y = (size_t)(ry * height);
+        //  The band is (201, 149, 45) on a Switch 1 capture (g just under
+        //  150), and a long title (French) puts white text across most of a
+        //  row: yellow at least 30% and yellow + white at least 60%.
         size_t yellow = 0;
+        size_t white = 0;
         size_t total = 0;
         for (size_t x = x0; x < x1; x += 2){
             uint32_t pixel = screen.pixel(x, y);
@@ -1634,11 +1638,13 @@ bool mission_banner(const ImageViewRGB32& screen){
             int g = (pixel >>  8) & 0xff;
             int b = (pixel >>  0) & 0xff;
             total++;
-            if (r >= 200 && g >= 150 && b <= 140 && r - b >= 90){
+            if (r >= 180 && g >= 120 && b <= 140 && r - b >= 90 && r > g){
                 yellow++;
+            }else if (r >= 200 && g >= 200 && b >= 150){
+                white++;
             }
         }
-        if (total == 0 || yellow * 10 < total * 6){
+        if (total == 0 || yellow * 10 < total * 3 || (yellow + white) * 10 < total * 6){
             return false;
         }
     }
