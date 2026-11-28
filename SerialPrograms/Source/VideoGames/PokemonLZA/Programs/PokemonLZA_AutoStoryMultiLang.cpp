@@ -1965,6 +1965,14 @@ void AutoStoryMultiLang::clear_dialogs(
                 last_kind_log = current_time();
             }
             skips_without_dialog = 0;
+            if (hud_fallback){
+                //  The story goes on: the 30 s fallback was for the screen
+                //  before this dialog. Read the HUD again from here (else any
+                //  screen counts as the overworld and the next pause in the
+                //  scene ends the dialogs too early).
+                env.log("Dialog after the no-HUD fallback: reading the HUD again.");
+                hud_fallback = false;
+            }
             pbf_press_button(context, BUTTON_A, 100ms, 200ms);
             presses++;
             activity_seen = true;
