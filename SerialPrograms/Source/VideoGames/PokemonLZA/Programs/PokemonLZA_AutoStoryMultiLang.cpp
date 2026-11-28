@@ -1444,7 +1444,10 @@ bool overworld_hud(const ImageViewRGB32& screen){
     //  measured on a scaled screenshot, so look for it in a band. Only its
     //  left end is checked (the bar starts at x = 0.043 and empties from the
     //  right), so even ~10% HP counts.
-    if (lead < 0.08){
+    //  The light blue of the lead panel can be mostly covered by the
+    //  Pokemon (Chikorita in the dim Hotel Z lobby: 7%), so less is needed
+    //  here than above: the HP bar is checked too.
+    if (lead < 0.04){
         return false;
     }
     for (int i = 0; i <= 12; i++){
