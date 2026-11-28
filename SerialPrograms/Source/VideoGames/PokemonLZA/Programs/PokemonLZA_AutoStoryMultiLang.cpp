@@ -4143,9 +4143,18 @@ void AutoStory::run_flow_action(
             context.wait_for(250ms);
             if (tutorial.detect(env.console.video().snapshot())){
                 env.log("Menu tutorial window shown: A to close it.");
-                pbf_press_button(context, BUTTON_A, 200ms, 800ms);
+                pbf_press_button(context, BUTTON_A, 200ms, 0ms);
                 context.wait_for_all_requests();
                 tutorial_a++;
+                //  The window takes a moment to close: A again only if it
+                //  is still there after 2.5 s (an A on the menu would open
+                //  the bag and the rest of the buttons would be off).
+                WallClock close_wait = current_time();
+                while (current_time() - close_wait < std::chrono::milliseconds(2500) &&
+                    tutorial.detect(env.console.video().snapshot())
+                ){
+                    context.wait_for(200ms);
+                }
                 tutorial_wait = current_time() - std::chrono::milliseconds(2000);   //  1 s more to check it is gone
             }
         }
