@@ -1143,27 +1143,50 @@ std::pair<double, double> AutoStoryMultiLang::navigate_by_minimap(
     double last_y = 0;
     int jumps = 0;
     auto read_checked = [&](double& x, double& y, double& heading) -> bool{
-        for (int c = 0; c < 3; c++){
+        for (int c = 0; c < 2; c++){
             if (!read_state(x, y, heading)){
                 return false;
             }
             double jump = std::sqrt((x - last_x) * (x - last_x) + (y - last_y) * (y - last_y));
-            if (!have_last || jump <= 0.03 || ++jumps >= 3){
+            if (!have_last || jump <= 0.03){
                 have_last = true;
                 last_x = x;
                 last_y = y;
                 jumps = 0;
                 return true;
             }
-            env.log(
-                "Minimap reading jumped to (" + std::to_string(x) + ", " + std::to_string(y) +
-                "): reading it again.", COLOR_RED
-            );
             context.wait_for(300ms);
         }
+        //  Still far off. Keep the last position (so the next step is a small
+        //  one the same way), unless it stays like this 3 times in a row.
+        if (++jumps >= 3){
+            env.log("Minimap reading jumped to (" + std::to_string(x) + ", " + std::to_string(y) + ") 3 times: taking it.", COLOR_RED);
+            last_x = x;
+            last_y = y;
+            jumps = 0;
+            return true;
+        }
+        env.log(
+            "Minimap reading jumped to (" + std::to_string(x) + ", " + std::to_string(y) +
+            "): keeping the last position.", COLOR_RED
+        );
         x = last_x;
         y = last_y;
         return true;
+    };
+
+    //  The gate: its "A Leave" prompt shows up while walking through it,
+    //  and the minimap reading is not reliable right there (it flips), so
+    //  once near the gate, look for the prompt before every step whatever
+    //  the reading says.
+    double best_distance = 1.0;
+    auto a_prompt_here = [&]() -> bool{
+        if (!stop_on_a_prompt || best_distance >= 0.02){
+            return false;
+        }
+        context.wait_for_all_requests();
+        ButtonDetector prompt(COLOR_RED, ButtonType::ButtonA, ImageFloatBox(0.25, 0.0, 0.5, 0.85), &env.console.overlay());
+        return prompt.detect(env.console.video().snapshot());
     };
 
     double speed = 0.00002;     //  frame widths per ms of walking (re-measured)
@@ -1173,6 +1196,11 @@ std::pair<double, double> AutoStoryMultiLang::navigate_by_minimap(
     int stuck = 0;
 
     for (int step = 0; step < 60; step++){
+        if (a_prompt_here()){
+            env.log("A prompt at " + name + ". Stopping here.", COLOR_BLUE);
+            env.console.overlay().add_log("At " + name);
+            return {stick_x, stick_y};
+        }
         double x = 0;
         double y = 0;
         double heading = 0;
@@ -1204,16 +1232,13 @@ std::pair<double, double> AutoStoryMultiLang::navigate_by_minimap(
             env.console.overlay().add_log("At " + name);
             return {stick_x, stick_y};
         }
-        //  The gate: its "A Leave" prompt shows up a bit before the spot
-        //  (0.005 away on a Switch 1, just over the tolerance, and the next
-        //  step ran past the gate). Near the target, the prompt is enough.
-        if (stop_on_a_prompt && distance < 0.02){
-            ButtonDetector prompt(COLOR_RED, ButtonType::ButtonA, ImageFloatBox(0.25, 0.0, 0.5, 0.85));
-            if (prompt.detect(env.console.video().snapshot())){
-                env.log("A prompt at " + name + " (distance " + std::to_string(distance) + "). Stopping here.", COLOR_BLUE);
-                env.console.overlay().add_log("At " + name);
-                return {stick_x, stick_y};
-            }
+        best_distance = std::min(best_distance, distance);
+        //  Near the target, the prompt is enough (it can show up 0.005
+        //  away, just over the tolerance).
+        if (a_prompt_here()){
+            env.log("A prompt at " + name + " (distance " + std::to_string(distance) + "). Stopping here.", COLOR_BLUE);
+            env.console.overlay().add_log("At " + name);
+            return {stick_x, stick_y};
         }
 
         //  Bearing to the target (0 = north, clockwise), then relative to
