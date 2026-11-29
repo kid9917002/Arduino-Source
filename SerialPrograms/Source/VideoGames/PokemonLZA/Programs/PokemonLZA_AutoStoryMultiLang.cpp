@@ -612,7 +612,7 @@ void AutoStoryMultiLang::story_dialog(
     //  dialogs by detection, then wait like the recorded macro did.
     //
     //  story_dialog.json in the macro folder may override the numbers:
-    //      { "ZA-03-0 battle zone": { "before": 10, "after": 0, "quiet": 4000 }, ... }
+    //      { "CH-03-1.1 battle_zone_story": { "before": 10, "after": 0, "quiet": 4000 }, ... }
     //  A missing file, step or key keeps the default below.
     Milliseconds quiet = 4000ms;
     const char* source = "default";
@@ -2487,7 +2487,7 @@ void AutoStoryMultiLang::walk_to_lab(SingleSwitchProgramEnvironment& env, ProCon
         WalkResult result = walk_to_quest_marker(env, context, "Lab", true);
         if (result == WalkResult::Dialog){
             //  Getting close to the lab starts a story scene.
-            { const std::string dialog_name = "ZA-13-1 Lab story"; clear_dialogs(env, context, dialog_name, false, dialog_quiet(env, dialog_name, 4000ms)); }
+            { const std::string dialog_name = "CH-09-1.1 lab_story"; clear_dialogs(env, context, dialog_name, false, dialog_quiet(env, dialog_name, 4000ms)); }
             pbf_press_button(context, BUTTON_L, 160ms, 500ms);
             continue;
         }
@@ -2516,13 +2516,13 @@ void AutoStoryMultiLang::walk_to_lab(SingleSwitchProgramEnvironment& env, ProCon
         }
         if (faded){
             env.log("Went through the lab door.", COLOR_BLUE);
-            { const std::string dialog_name = "ZA-13-1 Lab entrance"; clear_dialogs(env, context, dialog_name, false, dialog_quiet(env, dialog_name, 4000ms)); }
+            { const std::string dialog_name = "CH-09-1.1 lab_entrance"; clear_dialogs(env, context, dialog_name, false, dialog_quiet(env, dialog_name, 4000ms)); }
             env.log("Inside the lab.", COLOR_BLUE);
             env.console.overlay().add_log("Inside the lab");
             return;
         }
         if (dialog){
-            { const std::string dialog_name = "ZA-13-1 Lab door"; clear_dialogs(env, context, dialog_name, false, dialog_quiet(env, dialog_name, 4000ms)); }
+            { const std::string dialog_name = "CH-09-1.1 lab_door"; clear_dialogs(env, context, dialog_name, false, dialog_quiet(env, dialog_name, 4000ms)); }
         }else{
             env.log("Still outside the lab. Trying again.", COLOR_RED);
         }
@@ -2543,7 +2543,7 @@ void AutoStoryMultiLang::take_lab_elevator(SingleSwitchProgramEnvironment& env, 
     for (int attempt = 0; attempt < 10; attempt++){
         WalkResult result = walk_to_quest_marker(env, context, "Elevator", false);
         if (result == WalkResult::Dialog){
-            { const std::string dialog_name = "ZA-13-2 Lab 1F"; clear_dialogs(env, context, dialog_name, false, dialog_quiet(env, dialog_name, 4000ms)); }
+            { const std::string dialog_name = "CH-09-2.1 lab_1f"; clear_dialogs(env, context, dialog_name, false, dialog_quiet(env, dialog_name, 4000ms)); }
             continue;
         }
 
@@ -2611,7 +2611,7 @@ void AutoStoryMultiLang::take_lab_elevator(SingleSwitchProgramEnvironment& env, 
             );
         }
         env.log("No elevator menu. Trying again.", COLOR_RED);
-        { const std::string dialog_name = "ZA-13-2 Lab 1F"; clear_dialogs(env, context, dialog_name, false, dialog_quiet(env, dialog_name, 4000ms)); }
+        { const std::string dialog_name = "CH-09-2.1 lab_1f"; clear_dialogs(env, context, dialog_name, false, dialog_quiet(env, dialog_name, 4000ms)); }
     }
 
     OperationFailedExceptionWithScreenshot::fire(
@@ -2635,7 +2635,7 @@ void AutoStoryMultiLang::walk_to_mable(SingleSwitchProgramEnvironment& env, ProC
         //  Next to her before the scene started: talk.
         pbf_press_button(context, BUTTON_A, 160ms, 840ms);
     }
-    { const std::string dialog_name = "ZA-13-3 Mable"; clear_dialogs(env, context, dialog_name, true, dialog_quiet(env, dialog_name, 4000ms)); }
+    { const std::string dialog_name = "CH-09-3.1 mable"; clear_dialogs(env, context, dialog_name, true, dialog_quiet(env, dialog_name, 4000ms)); }
 }
 
 
@@ -3861,63 +3861,63 @@ static_assert(
 const char* DEFAULT_STORY_FLOW =
     R"JSON({)JSON" "\n"
     R"JSON(    "flow": [)JSON" "\n"
-    R"JSON(        { "id": "ZA-00 Start the game + language", "action": "start_game", "start": "create-character" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-00 Character look + name", "action": "create_character", "start": "select-character" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-01 Station menu (text speed, save)", "action": "station_menu", "start": "train-station" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-01 Train station", "macro": "ZA-01-Train-Station.json", "expect": "logo_video" },)JSON" "\n"
-    R"JSON(        { "id": "Before chasing Pancham", "action": "before_chasing_pancham", "start": "chase-pancham" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-02-0 Chase Pancham", "macro": "ZA-02-0-Chase-Pancham.json", "expect": "quest_icon" },)JSON" "\n"
-    R"JSON(        { "id": "Before choosing the starter", "action": "before_choosing_starter", "start": "choose-starter" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-02-1 Choose starter", "action": "choose_starter", "macros": { "chikorita": "ZA-02-1-Starter(Chikorita).json", "tepig": "ZA-02-1-Starter(Tepig).json", "totodile": "ZA-02-1-Starter(Totodile).json" }, "expect": "battle_challenge" },)JSON" "\n"
-    R"JSON(        { "id": "First Battle", "action": "trainer_battle", "start": "first-battle" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-03-0 battle zone", "story": { "before": 10, "after": 0, "quiet": 1200 }, "start": "battle-zone" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-03-1 Escape the battle zone 0", "macro": "ZA-03-1-Escape-Battle-Zone#0.json", "start": "escape-zone" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-03-1 escape 1", "story": { "before": 10, "after": 10, "quiet": 1200 }, "expect": "battle_challenge" },)JSON" "\n"
-    R"JSON(        { "id": "Waitress Battle", "action": "trainer_battle", "start": "waitress-battle" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-03-3 escape 2", "story": { "before": 10, "after": 10, "quiet": 1200 }, "start": "escape-zone-2" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-03-3 Escape the battle zone 2-2", "macro": "ZA-03-3-Escape-Battle-Zone#2-2.json" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-03-4 Escape the battle zone 3", "macro": "ZA-03-4-Escape-Battle-Zone#3.json", "start": "escape-zone-3" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-04-0 Hotel Z", "story": { "before": 10, "after": 10, "quiet": 1200 }, "start": "walk-into-hotel" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-04-1 Walk into Hotel Z", "macro": "ZA-04-1-Enter-Hotel-Z.json" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-05-0 Hotel Z intro", "story": { "before": 10, "after": 10, "quiet": 1200 }, "start": "hotel-intro" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-05-1 Talk to AZ 1", "macro": "ZA-05-1-Hotel-Z-Walk-to-AZ-Talk.json", "start": "hotel-talk-to-az" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-05-2 AZ", "story": { "before": 10, "after": 10, "quiet": 1200 } },)JSON" "\n"
-    R"JSON(        { "id": "ZA-05-3 Elevator to 2F", "macro": "ZA-05-3-Hotel-Z-Elevator(1F-2F).json", "start": "hotel-upstairs" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-05-4 Room 202", "macro": "ZA-05-4-Hotel-Z-Enter-Room202.json" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-05-5 To the bed", "macro": "ZA-05-5-Hotel-Z-Room202-to-Bed.json", "start": "hotel-to-bed" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-05-6 To the door", "macro": "ZA-05-6-Hotel-Z-Room202-to-Door.json", "start": "hotel-night" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-05-7 night", "story": { "before": 10, "after": 10, "quiet": 1200, "no_hud_wait": 60 } },)JSON" "\n"
-    R"JSON(        { "id": "ZA-05-8-1 Next morning: open the door", "macro": "ZA-05-8-1-Hotel-Z-Next-Morning-to-Door.json", "start": "hotel-morning" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-05-8-2 Walk to the elevator", "macro": "ZA-05-8-2-Hotel-Z-Elevator(2F-1F).json", "wait_hud": 20 },)JSON" "\n"
-    R"JSON(        { "id": "ZA-05-9 roll tutorial", "story": { "before": 10, "after": 10, "quiet": 1200 } },)JSON" "\n"
-    R"JSON(        { "id": "ZA-05-10 To the hotel door", "macro": "ZA-05-10-Hotel-Z-Leave-Hotel.json", "start": "leave-hotel" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-06-1 Walk to the rival", "macro": "ZA-06-1-Walk-to-Rival-Battle.json", "wait_hud": 20, "expect": "battle_challenge" },)JSON" "\n"
-    R"JSON(        { "id": "Rival Battle", "action": "trainer_battle", "start": "urbain-battle" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-07 map tutorial", "story": { "before": 10, "after": 10, "quiet": 1200 }, "start": "map-tutorial" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-08-1 Walk to the rocks", "macro": "ZA-08-1-Walk-to-Rock-Scene.json", "start": "rock-scene" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-08-2 rocks", "story": { "before": 10, "after": 10, "quiet": 1200 } },)JSON" "\n"
-    R"JSON(        { "id": "ZA-09-1 Ladder", "macro": "ZA-09-1-Climb-Building-Ladder.json", "start": "rooftop" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-09-2 rooftop", "story": { "before": 10, "after": 10, "quiet": 1200 } },)JSON" "\n"
-    R"JSON(        { "id": "ZA-09-3 Jump down", "macro": "ZA-09-3-Jump-off-Building.json" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-10-1 PC scene", "story": { "before": 10, "after": 10, "quiet": 1200 }, "start": "pc" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-10-2 Walk to the PC", "macro": "ZA-10-2-Walk-to-PC.json" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-10-3 Pokedex tutorial", "story": { "before": 0, "after": 10, "quiet": 2000 } },)JSON" "\n"
-    R"JSON(        { "id": "ZA-11-1 Walk to Wild Zone 1", "action": "walk_to_marker", "marker": "Wild Zone 1", "start": "wild-zone-1" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-11-2 Wild Zone 1", "story": { "before": 10, "after": 10, "quiet": 1200 }, "start": "wild-zone-1-entrance" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-11-3 Into Wild Zone 1", "macro": "ZA-11-3-Walk-to-Wild-Zone1#3.json" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-12-1 First catch", "macro": "ZA-12-1-Catch-Tutorial#1.json", "start": "first-catch" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-12-2 Bunnelby battle + catch", "action": "capture_battle", "start": "bunnelby" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-12-3 after Bunnelby", "story": { "before": 10, "after": 10, "quiet": 1200 }, "start": "after-bunnelby" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-12-4 Walk to Scatterbug", "macro": "ZA-12-4-Walk-to-Scatterbug.json", "start": "scatterbug" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-12-4 Catch Scatterbug", "action": "catch_scatterbug" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-12-5 Catch Weedle", "action": "catch_weedle", "start": "weedle" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-12-6 Leave Wild Zone 1", "action": "leave_wild_zone", "start": "leave-wild-zone" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-13-1 Walk to the lab", "action": "walk_to_lab", "dialog_quiet": { "ZA-13-1 Lab story": 1200, "ZA-13-1 Lab door": 1200, "ZA-13-1 Lab entrance": 1200 }, "start": "walk-to-lab" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-13-2 Lab elevator", "action": "lab_elevator", "dialog_quiet": { "ZA-13-2 Lab 1F": 1200 }, "start": "lab-elevator" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-13-2 3F story", "story": { "before": 0, "after": 0, "quiet": 1200, "press_first": false, "max_wait": 60 } },)JSON" "\n"
-    R"JSON(        { "id": "ZA-13-3 Walk to Mable", "action": "walk_to_mable", "dialog_quiet": { "ZA-13-3 Mable": 1200 }, "start": "lab-mable" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-13-4 Mable's Research", "action": "open_research_list", "start": "research-menu" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-13-4 After Mable's Research", "story": { "before": 0, "after": 0, "quiet": 1200, "press_first": false, "max_wait": 60 } })JSON" "\n"
+    R"JSON(        { "id": "CH-00-1.1 start_game_language", "action": "start_game", "start": "create-character" },)JSON" "\n"
+    R"JSON(        { "id": "CH-00-2.1 character_look_name", "action": "create_character", "start": "select-character" },)JSON" "\n"
+    R"JSON(        { "id": "CH-01.1 station_menu", "action": "station_menu", "start": "train-station" },)JSON" "\n"
+    R"JSON(        { "id": "CH-01.2 train_station", "macro": "ZA-01-Train-Station.json", "expect": "logo_video" },)JSON" "\n"
+    R"JSON(        { "id": "CH-02-1.1 before_chase_pancham", "action": "before_chasing_pancham", "start": "chase-pancham" },)JSON" "\n"
+    R"JSON(        { "id": "CH-02-1.2 chase_pancham", "macro": "ZA-02-0-Chase-Pancham.json", "expect": "quest_icon" },)JSON" "\n"
+    R"JSON(        { "id": "CH-02-2.1 before_choose_starter", "action": "before_choosing_starter", "start": "choose-starter" },)JSON" "\n"
+    R"JSON(        { "id": "CH-02-2.2 choose_starter", "action": "choose_starter", "macros": { "chikorita": "ZA-02-1-Starter(Chikorita).json", "tepig": "ZA-02-1-Starter(Tepig).json", "totodile": "ZA-02-1-Starter(Totodile).json" }, "expect": "battle_challenge" },)JSON" "\n"
+    R"JSON(        { "id": "CH-02-3.1 first_battle", "action": "trainer_battle", "start": "first-battle" },)JSON" "\n"
+    R"JSON(        { "id": "CH-03-1.1 battle_zone_story", "story": { "before": 10, "after": 0, "quiet": 1200 }, "start": "battle-zone" },)JSON" "\n"
+    R"JSON(        { "id": "CH-03-2.1 escape_battle_zone_0", "macro": "ZA-03-1-Escape-Battle-Zone#0.json", "start": "escape-zone" },)JSON" "\n"
+    R"JSON(        { "id": "CH-03-2.2 escape_story_1", "story": { "before": 10, "after": 10, "quiet": 1200 }, "expect": "battle_challenge" },)JSON" "\n"
+    R"JSON(        { "id": "CH-03-3.1 waitress_battle", "action": "trainer_battle", "start": "waitress-battle" },)JSON" "\n"
+    R"JSON(        { "id": "CH-03-4.1 escape_story_2", "story": { "before": 10, "after": 10, "quiet": 1200 }, "start": "escape-zone-2" },)JSON" "\n"
+    R"JSON(        { "id": "CH-03-4.2 escape_battle_zone_2_2", "macro": "ZA-03-3-Escape-Battle-Zone#2-2.json" },)JSON" "\n"
+    R"JSON(        { "id": "CH-03-5.1 escape_battle_zone_3", "macro": "ZA-03-4-Escape-Battle-Zone#3.json", "start": "escape-zone-3" },)JSON" "\n"
+    R"JSON(        { "id": "CH-04.1 hotel_z_story", "story": { "before": 10, "after": 10, "quiet": 1200 }, "start": "walk-into-hotel" },)JSON" "\n"
+    R"JSON(        { "id": "CH-04.2 walk_into_hotel_z", "macro": "ZA-04-1-Enter-Hotel-Z.json" },)JSON" "\n"
+    R"JSON(        { "id": "CH-05-1.1 hotel_z_intro", "story": { "before": 10, "after": 10, "quiet": 1200 }, "start": "hotel-intro" },)JSON" "\n"
+    R"JSON(        { "id": "CH-05-2.1 walk_to_az", "macro": "ZA-05-1-Hotel-Z-Walk-to-AZ-Talk.json", "start": "hotel-talk-to-az" },)JSON" "\n"
+    R"JSON(        { "id": "CH-05-2.2 az_story", "story": { "before": 10, "after": 10, "quiet": 1200 } },)JSON" "\n"
+    R"JSON(        { "id": "CH-05-3.1 elevator_1f_to_2f", "macro": "ZA-05-3-Hotel-Z-Elevator(1F-2F).json", "start": "hotel-upstairs" },)JSON" "\n"
+    R"JSON(        { "id": "CH-05-3.2 enter_room_202", "macro": "ZA-05-4-Hotel-Z-Enter-Room202.json" },)JSON" "\n"
+    R"JSON(        { "id": "CH-05-4.1 room_202_to_bed", "macro": "ZA-05-5-Hotel-Z-Room202-to-Bed.json", "start": "hotel-to-bed" },)JSON" "\n"
+    R"JSON(        { "id": "CH-05-5.1 room_202_to_door", "macro": "ZA-05-6-Hotel-Z-Room202-to-Door.json", "start": "hotel-night" },)JSON" "\n"
+    R"JSON(        { "id": "CH-05-5.2 night_story", "story": { "before": 10, "after": 10, "quiet": 1200, "no_hud_wait": 60 } },)JSON" "\n"
+    R"JSON(        { "id": "CH-05-6.1 morning_to_door", "macro": "ZA-05-8-1-Hotel-Z-Next-Morning-to-Door.json", "start": "hotel-morning" },)JSON" "\n"
+    R"JSON(        { "id": "CH-05-6.2 elevator_2f_to_1f", "macro": "ZA-05-8-2-Hotel-Z-Elevator(2F-1F).json", "wait_hud": 20 },)JSON" "\n"
+    R"JSON(        { "id": "CH-05-6.3 roll_tutorial", "story": { "before": 10, "after": 10, "quiet": 1200 } },)JSON" "\n"
+    R"JSON(        { "id": "CH-06-1.1 leave_hotel_z", "macro": "ZA-05-10-Hotel-Z-Leave-Hotel.json", "start": "leave-hotel" },)JSON" "\n"
+    R"JSON(        { "id": "CH-06-1.2 walk_to_rival", "macro": "ZA-06-1-Walk-to-Rival-Battle.json", "wait_hud": 20, "expect": "battle_challenge" },)JSON" "\n"
+    R"JSON(        { "id": "CH-06-2.1 rival_battle", "action": "trainer_battle", "start": "urbain-battle" },)JSON" "\n"
+    R"JSON(        { "id": "CH-06-3.1 map_tutorial", "story": { "before": 10, "after": 10, "quiet": 1200 }, "start": "map-tutorial" },)JSON" "\n"
+    R"JSON(        { "id": "CH-06-4.1 walk_to_rocks", "macro": "ZA-08-1-Walk-to-Rock-Scene.json", "start": "rock-scene" },)JSON" "\n"
+    R"JSON(        { "id": "CH-06-4.2 rocks_story", "story": { "before": 10, "after": 10, "quiet": 1200 } },)JSON" "\n"
+    R"JSON(        { "id": "CH-06-5.1 climb_ladder", "macro": "ZA-09-1-Climb-Building-Ladder.json", "start": "rooftop" },)JSON" "\n"
+    R"JSON(        { "id": "CH-06-5.2 rooftop_story", "story": { "before": 10, "after": 10, "quiet": 1200 } },)JSON" "\n"
+    R"JSON(        { "id": "CH-06-5.3 jump_down", "macro": "ZA-09-3-Jump-off-Building.json" },)JSON" "\n"
+    R"JSON(        { "id": "CH-06-6.1 pc_story", "story": { "before": 10, "after": 10, "quiet": 1200 }, "start": "pc" },)JSON" "\n"
+    R"JSON(        { "id": "CH-06-6.2 walk_to_pc", "macro": "ZA-10-2-Walk-to-PC.json" },)JSON" "\n"
+    R"JSON(        { "id": "CH-06-6.3 pokedex_tutorial", "story": { "before": 0, "after": 10, "quiet": 2000 } },)JSON" "\n"
+    R"JSON(        { "id": "CH-07-1.1 walk_to_wild_zone_1", "action": "walk_to_marker", "marker": "Wild Zone 1", "start": "wild-zone-1" },)JSON" "\n"
+    R"JSON(        { "id": "CH-07-2.1 wild_zone_1_story", "story": { "before": 10, "after": 10, "quiet": 1200 }, "start": "wild-zone-1-entrance" },)JSON" "\n"
+    R"JSON(        { "id": "CH-07-2.2 into_wild_zone_1", "macro": "ZA-11-3-Walk-to-Wild-Zone1#3.json" },)JSON" "\n"
+    R"JSON(        { "id": "CH-08-1.1 first_catch", "macro": "ZA-12-1-Catch-Tutorial#1.json", "start": "first-catch" },)JSON" "\n"
+    R"JSON(        { "id": "CH-08-2.1 bunnelby_battle_catch", "action": "capture_battle", "start": "bunnelby" },)JSON" "\n"
+    R"JSON(        { "id": "CH-08-3.1 after_bunnelby_story", "story": { "before": 10, "after": 10, "quiet": 1200 }, "start": "after-bunnelby" },)JSON" "\n"
+    R"JSON(        { "id": "CH-08-4.1 walk_to_scatterbug", "macro": "ZA-12-4-Walk-to-Scatterbug.json", "start": "scatterbug" },)JSON" "\n"
+    R"JSON(        { "id": "CH-08-4.2 catch_scatterbug", "action": "catch_scatterbug" },)JSON" "\n"
+    R"JSON(        { "id": "CH-08-5.1 catch_weedle", "action": "catch_weedle", "start": "weedle" },)JSON" "\n"
+    R"JSON(        { "id": "CH-08-6.1 leave_wild_zone_1", "action": "leave_wild_zone", "start": "leave-wild-zone" },)JSON" "\n"
+    R"JSON(        { "id": "CH-09-1.1 walk_to_lab", "action": "walk_to_lab", "dialog_quiet": { "CH-09-1.1 lab_story": 1200, "CH-09-1.1 lab_door": 1200, "CH-09-1.1 lab_entrance": 1200 }, "start": "walk-to-lab" },)JSON" "\n"
+    R"JSON(        { "id": "CH-09-2.1 lab_elevator", "action": "lab_elevator", "dialog_quiet": { "CH-09-2.1 lab_1f": 1200 }, "start": "lab-elevator" },)JSON" "\n"
+    R"JSON(        { "id": "CH-09-2.2 lab_3f_story", "story": { "before": 0, "after": 0, "quiet": 1200, "press_first": false, "max_wait": 60 } },)JSON" "\n"
+    R"JSON(        { "id": "CH-09-3.1 walk_to_mable", "action": "walk_to_mable", "dialog_quiet": { "CH-09-3.1 mable": 1200 }, "start": "lab-mable" },)JSON" "\n"
+    R"JSON(        { "id": "CH-09-4.1 mable_research", "action": "open_research_list", "start": "research-menu" },)JSON" "\n"
+    R"JSON(        { "id": "CH-09-4.2 after_mable_research", "story": { "before": 0, "after": 0, "quiet": 1200, "press_first": false, "max_wait": 60 } })JSON" "\n"
     R"JSON(    ])JSON" "\n"
     R"JSON(})JSON" "\n";
 
@@ -4213,12 +4213,12 @@ void AutoStory::run_flow_action(
     if (action == "before_chasing_pancham"){
         //  Not needed when the movement tutorial already showed up.
         if (!m_movement_tutorial_seen){
-            clear_dialogs(env, context, "Before chasing Pancham", false, 1500ms, false, std::chrono::seconds(20));
+            clear_dialogs(env, context, "CH-02-1.1 before_chase_pancham", false, 1500ms, false, std::chrono::seconds(20));
         }
         return;
     }
     if (action == "before_choosing_starter"){
-        clear_dialogs(env, context, "Before choosing the starter", false, 1500ms, false, std::chrono::seconds(20));
+        clear_dialogs(env, context, "CH-02-2.1 before_choose_starter", false, 1500ms, false, std::chrono::seconds(20));
         return;
     }
     if (action == "choose_starter"){
