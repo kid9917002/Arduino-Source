@@ -65,9 +65,14 @@ const char* MACRO_SUBFOLDER_DEFAULT = "PokemonLZA/AutoStory/";
 
 //  ZA-00 (multi-language): the game start, the language and the name are
 //  done by the program. These two hold the button presses around the name.
-const char* MACRO_STARTER_CHIKORITA = "ZA-02-1-選擇御三家(菊草葉).json";
-const char* MACRO_STARTER_TEPIG     = "ZA-02-1-選擇御三家(暖暖豬).json";
-const char* MACRO_STARTER_TOTODILE  = "ZA-02-1-選擇御三家(小鋸鱷).json";
+//  Defaults: story_flow.json can name them ("macros" of choose_starter).
+const char* MACRO_STARTER_CHIKORITA = "ZA-02-1-Starter(Chikorita).json";
+const char* MACRO_STARTER_TEPIG     = "ZA-02-1-Starter(Tepig).json";
+const char* MACRO_STARTER_TOTODILE  = "ZA-02-1-Starter(Totodile).json";
+//  The names before the macros were renamed to English.
+const char* MACRO_STARTER_CHIKORITA_OLD = "ZA-02-1-選擇御三家(菊草葉).json";
+const char* MACRO_STARTER_TEPIG_OLD     = "ZA-02-1-選擇御三家(暖暖豬).json";
+const char* MACRO_STARTER_TOTODILE_OLD  = "ZA-02-1-選擇御三家(小鋸鱷).json";
 //  Walking routes. Each ends standing still, facing the target.
 
 //  Wild Zone 1 spots for minimap navigation: the player's position relative
@@ -3797,51 +3802,51 @@ const char* DEFAULT_STORY_FLOW =
     R"JSON(        { "id": "ZA-00 Start the game + language", "action": "start_game", "start": "create-character" },)JSON" "\n"
     R"JSON(        { "id": "ZA-00 Character look + name", "action": "create_character", "start": "select-character" },)JSON" "\n"
     R"JSON(        { "id": "ZA-01 Station menu (text speed, save)", "action": "station_menu", "start": "train-station" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-01 Train station", "macro": "ZA-01-車站.json", "expect": "logo_video" },)JSON" "\n"
+    R"JSON(        { "id": "ZA-01 Train station", "macro": "ZA-01-Train-Station.json", "expect": "logo_video" },)JSON" "\n"
     R"JSON(        { "id": "Before chasing Pancham", "action": "before_chasing_pancham", "start": "chase-pancham" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-02-0 Chase Pancham", "macro": "ZA-02-0-追頑皮熊貓.json", "expect": "quest_icon" },)JSON" "\n"
+    R"JSON(        { "id": "ZA-02-0 Chase Pancham", "macro": "ZA-02-0-Chase-Pancham.json", "expect": "quest_icon" },)JSON" "\n"
     R"JSON(        { "id": "Before choosing the starter", "action": "before_choosing_starter", "start": "choose-starter" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-02-1 Choose starter", "action": "choose_starter", "expect": "battle_challenge" },)JSON" "\n"
+    R"JSON(        { "id": "ZA-02-1 Choose starter", "action": "choose_starter", "macros": { "chikorita": "ZA-02-1-Starter(Chikorita).json", "tepig": "ZA-02-1-Starter(Tepig).json", "totodile": "ZA-02-1-Starter(Totodile).json" }, "expect": "battle_challenge" },)JSON" "\n"
     R"JSON(        { "id": "First Battle", "action": "trainer_battle", "start": "first-battle" },)JSON" "\n"
     R"JSON(        { "id": "ZA-03-0 battle zone", "story": { "before": 10, "after": 0, "quiet": 1200 }, "start": "battle-zone" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-03-1 Escape the battle zone 0", "macro": "ZA-03-1-逃出對戰特區0.json", "start": "escape-zone" },)JSON" "\n"
+    R"JSON(        { "id": "ZA-03-1 Escape the battle zone 0", "macro": "ZA-03-1-Escape-Battle-Zone#0.json", "start": "escape-zone" },)JSON" "\n"
     R"JSON(        { "id": "ZA-03-1 escape 1", "story": { "before": 10, "after": 10, "quiet": 1200 }, "expect": "battle_challenge" },)JSON" "\n"
     R"JSON(        { "id": "Waitress Battle", "action": "trainer_battle", "start": "waitress-battle" },)JSON" "\n"
     R"JSON(        { "id": "ZA-03-3 escape 2", "story": { "before": 10, "after": 10, "quiet": 1200 }, "start": "escape-zone-2" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-03-3 Escape the battle zone 2-2", "macro": "ZA-03-3-逃出對戰特區2-2.json" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-03-4 Escape the battle zone 3", "macro": "ZA-03-4-逃出對戰特區3.json", "start": "escape-zone-3" },)JSON" "\n"
+    R"JSON(        { "id": "ZA-03-3 Escape the battle zone 2-2", "macro": "ZA-03-3-Escape-Battle-Zone#2-2.json" },)JSON" "\n"
+    R"JSON(        { "id": "ZA-03-4 Escape the battle zone 3", "macro": "ZA-03-4-Escape-Battle-Zone#3.json", "start": "escape-zone-3" },)JSON" "\n"
     R"JSON(        { "id": "ZA-04-0 Hotel Z", "story": { "before": 10, "after": 10, "quiet": 1200 }, "start": "walk-into-hotel" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-04-1 Walk into Hotel Z", "macro": "ZA-04-1-走進Z飯店.json" },)JSON" "\n"
+    R"JSON(        { "id": "ZA-04-1 Walk into Hotel Z", "macro": "ZA-04-1-Enter-Hotel-Z.json" },)JSON" "\n"
     R"JSON(        { "id": "ZA-05-0 Hotel Z intro", "story": { "before": 10, "after": 10, "quiet": 1200 }, "start": "hotel-intro" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-05-1 Talk to AZ 1", "macro": "ZA-05-1-Z飯店-向AZ對話1.json" },)JSON" "\n"
+    R"JSON(        { "id": "ZA-05-1 Talk to AZ 1", "macro": "ZA-05-1-Hotel-Z-Walk-to-AZ-Talk.json" },)JSON" "\n"
     R"JSON(        { "id": "ZA-05-2 AZ", "story": { "before": 10, "after": 10, "quiet": 1200 } },)JSON" "\n"
-    R"JSON(        { "id": "ZA-05-3 Elevator to 2F", "macro": "ZA-05-3-Z飯店-走向電梯門口上2F.json", "start": "hotel-upstairs" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-05-4 Room 202", "macro": "ZA-05-4-Z飯店-走進202客房.json" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-05-5 To the bed", "macro": "ZA-05-5-Z飯店-202房間走向床邊.json" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-05-6 To the door", "macro": "ZA-05-6-Z飯店-202房間走向房門.json" },)JSON" "\n"
+    R"JSON(        { "id": "ZA-05-3 Elevator to 2F", "macro": "ZA-05-3-Hotel-Z-Elevator(1F-2F).json", "start": "hotel-upstairs" },)JSON" "\n"
+    R"JSON(        { "id": "ZA-05-4 Room 202", "macro": "ZA-05-4-Hotel-Z-Enter-Room202.json" },)JSON" "\n"
+    R"JSON(        { "id": "ZA-05-5 To the bed", "macro": "ZA-05-5-Hotel-Z-Room202-to-Bed.json" },)JSON" "\n"
+    R"JSON(        { "id": "ZA-05-6 To the door", "macro": "ZA-05-6-Hotel-Z-Room202-to-Door.json" },)JSON" "\n"
     R"JSON(        { "id": "ZA-05-7 night", "story": { "before": 10, "after": 10, "quiet": 1200, "no_hud_wait": 60 }, "start": "hotel-night" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-05-8-1 Next morning: open the door", "macro": "ZA-05-8-1-Z飯店-隔天早上起床-開門.json", "start": "hotel-morning" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-05-8-2 Walk to the elevator", "macro": "ZA-05-8-2-Z飯店-走向電梯.json", "wait_hud": 20 },)JSON" "\n"
+    R"JSON(        { "id": "ZA-05-8-1 Next morning: open the door", "macro": "ZA-05-8-1-Hotel-Z-Next-Morning-to-Door.json", "start": "hotel-morning" },)JSON" "\n"
+    R"JSON(        { "id": "ZA-05-8-2 Walk to the elevator", "macro": "ZA-05-8-2-Hotel-Z-Elevator(2F-1F).json", "wait_hud": 20 },)JSON" "\n"
     R"JSON(        { "id": "ZA-05-9 roll tutorial", "story": { "before": 10, "after": 10, "quiet": 1200 }, "start": "roll-tutorial" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-05-10 To the hotel door", "macro": "ZA-05-10-Z飯店-翻滾教學結束走向ZA飯店門口.json", "start": "leave-hotel" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-06-1 Walk to the rival", "macro": "ZA-06-1-走向蓋伊對戰.json", "wait_hud": 20, "expect": "battle_challenge" },)JSON" "\n"
+    R"JSON(        { "id": "ZA-05-10 To the hotel door", "macro": "ZA-05-10-Hotel-Z-Leave-Hotel.json", "start": "leave-hotel" },)JSON" "\n"
+    R"JSON(        { "id": "ZA-06-1 Walk to the rival", "macro": "ZA-06-1-Walk-to-Rival-Battle.json", "wait_hud": 20, "expect": "battle_challenge" },)JSON" "\n"
     R"JSON(        { "id": "Rival Battle", "action": "trainer_battle", "start": "urbain-battle" },)JSON" "\n"
     R"JSON(        { "id": "ZA-07 map tutorial", "story": { "before": 10, "after": 10, "quiet": 1200 }, "start": "map-tutorial" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-08-1 Walk to the rocks", "macro": "ZA-08-1-往前走觸發岩石劇情.json", "start": "rock-scene" },)JSON" "\n"
+    R"JSON(        { "id": "ZA-08-1 Walk to the rocks", "macro": "ZA-08-1-Walk-to-Rock-Scene.json", "start": "rock-scene" },)JSON" "\n"
     R"JSON(        { "id": "ZA-08-2 rocks", "story": { "before": 10, "after": 10, "quiet": 1200 } },)JSON" "\n"
-    R"JSON(        { "id": "ZA-09-1 Ladder", "macro": "ZA-09-1-走向大樓梯子與上梯子.json", "start": "rooftop" },)JSON" "\n"
+    R"JSON(        { "id": "ZA-09-1 Ladder", "macro": "ZA-09-1-Climb-Building-Ladder.json", "start": "rooftop" },)JSON" "\n"
     R"JSON(        { "id": "ZA-09-2 rooftop", "story": { "before": 10, "after": 10, "quiet": 1200 } },)JSON" "\n"
-    R"JSON(        { "id": "ZA-09-3 Jump down", "macro": "ZA-09-3-跳下大樓.json" },)JSON" "\n"
+    R"JSON(        { "id": "ZA-09-3 Jump down", "macro": "ZA-09-3-Jump-off-Building.json" },)JSON" "\n"
     R"JSON(        { "id": "ZA-10-1 PC scene", "story": { "before": 10, "after": 10, "quiet": 1200 }, "start": "pc" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-10-2 Walk to the PC", "macro": "ZA-10-2-走向PC.json" },)JSON" "\n"
+    R"JSON(        { "id": "ZA-10-2 Walk to the PC", "macro": "ZA-10-2-Walk-to-PC.json" },)JSON" "\n"
     R"JSON(        { "id": "ZA-10-3 Pokedex tutorial", "story": { "before": 0, "after": 10, "quiet": 2000 } },)JSON" "\n"
     R"JSON(        { "id": "ZA-11-1 Walk to Wild Zone 1", "action": "walk_to_marker", "marker": "Wild Zone 1", "start": "wild-zone-1" },)JSON" "\n"
     R"JSON(        { "id": "ZA-11-2 Wild Zone 1", "story": { "before": 10, "after": 10, "quiet": 1200 } },)JSON" "\n"
-    R"JSON(        { "id": "ZA-11-3 Into Wild Zone 1", "macro": "ZA-11-3-走向WildZone1-3.json" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-12-1 First catch", "macro": "ZA-12-1-捕捉教學1.json", "start": "first-catch" },)JSON" "\n"
+    R"JSON(        { "id": "ZA-11-3 Into Wild Zone 1", "macro": "ZA-11-3-Walk-to-Wild-Zone1#3.json" },)JSON" "\n"
+    R"JSON(        { "id": "ZA-12-1 First catch", "macro": "ZA-12-1-Catch-Tutorial#1.json", "start": "first-catch" },)JSON" "\n"
     R"JSON(        { "id": "ZA-12-2 Bunnelby battle + catch", "action": "capture_battle", "start": "bunnelby" },)JSON" "\n"
     R"JSON(        { "id": "ZA-12-3 after Bunnelby", "story": { "before": 10, "after": 10, "quiet": 1200 }, "start": "after-bunnelby" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-12-4 Walk to Scatterbug", "macro": "ZA-12-4-走向粉蝶蟲.json", "start": "scatterbug" },)JSON" "\n"
+    R"JSON(        { "id": "ZA-12-4 Walk to Scatterbug", "macro": "ZA-12-4-Walk-to-Scatterbug.json", "start": "scatterbug" },)JSON" "\n"
     R"JSON(        { "id": "ZA-12-4 Catch Scatterbug", "action": "catch_scatterbug" },)JSON" "\n"
     R"JSON(        { "id": "ZA-12-5 Catch Weedle", "action": "catch_weedle", "start": "weedle" },)JSON" "\n"
     R"JSON(        { "id": "ZA-12-6 Leave Wild Zone 1", "action": "leave_wild_zone", "start": "leave-wild-zone" },)JSON" "\n"
@@ -4156,7 +4161,29 @@ void AutoStory::run_flow_action(
     }
     if (action == "choose_starter"){
         send_program_status_notification(env, NOTIFICATION_STATUS_UPDATE, "Choosing starter.");
-        run_macro(env, context, starter_macro_filename());
+        const char* key = "tepig";
+        const char* old_name = MACRO_STARTER_TEPIG_OLD;
+        switch (STARTER.get()){
+        case Starter::Chikorita: key = "chikorita"; old_name = MACRO_STARTER_CHIKORITA_OLD; break;
+        case Starter::Tepig:     key = "tepig";     old_name = MACRO_STARTER_TEPIG_OLD;     break;
+        case Starter::Totodile:  key = "totodile";  old_name = MACRO_STARTER_TOTODILE_OLD;  break;
+        }
+        std::string filename = starter_macro_filename();
+        bool named = false;
+        if (const JsonObject* macros = step.get_object("macros")){
+            if (const std::string* name = macros->get_string(key)){
+                filename = *name;
+                named = true;
+            }
+        }
+        //  A macro folder from before the English names: the old name.
+        std::string text;
+        if (!named && !file_to_string(macro_file_path(filename), text) &&
+            file_to_string(macro_file_path(old_name), text)
+        ){
+            filename = old_name;
+        }
+        run_macro(env, context, filename);
         m_hud_expected = true;
         return;
     }
