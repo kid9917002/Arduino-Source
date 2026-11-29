@@ -185,6 +185,7 @@ AutoStoryMultiLang::AutoStoryMultiLang()
             {StartPoint::Rooftop,         "rooftop",          "ZA-09 Ladder / rooftop / jump down"},
             {StartPoint::PokemonCenterPC, "pc",               "ZA-10 PC / Pokedex tutorial"},
             {StartPoint::WildZone1,       "wild-zone-1",      "ZA-11 Walk to Wild Zone 1"},
+            {StartPoint::WildZone1Entrance, "wild-zone-1-entrance", "ZA-11-2 Wild Zone 1 entrance (story, then into the zone)"},
             {StartPoint::FirstCatch,      "first-catch",      "ZA-12-1 First catch"},
             {StartPoint::BunnelbyCapture, "bunnelby",         "ZA-12-2 Bunnelby (掘掘兔) battle + catch (tutorial screen)"},
             {StartPoint::AfterBunnelby,   "after-bunnelby",   "ZA-12-3 After catching Bunnelby (做得好 dialog)"},
@@ -3817,7 +3818,7 @@ const char* START_SLUGS[] = {
     "waitress-battle", "escape-zone-2", "escape-zone-3", "walk-into-hotel",
     "hotel-intro", "hotel-upstairs", "hotel-night", "hotel-morning",
     "roll-tutorial", "leave-hotel", "urbain-battle", "map-tutorial",
-    "rock-scene", "rooftop", "pc", "wild-zone-1",
+    "rock-scene", "rooftop", "pc", "wild-zone-1", "wild-zone-1-entrance",
     "first-catch", "bunnelby", "after-bunnelby", "scatterbug",
     "weedle", "leave-wild-zone", "walk-to-lab", "lab-elevator",
     "lab-mable", "research-menu",
@@ -3874,7 +3875,7 @@ const char* DEFAULT_STORY_FLOW =
     R"JSON(        { "id": "ZA-10-2 Walk to the PC", "macro": "ZA-10-2-Walk-to-PC.json" },)JSON" "\n"
     R"JSON(        { "id": "ZA-10-3 Pokedex tutorial", "story": { "before": 0, "after": 10, "quiet": 2000 } },)JSON" "\n"
     R"JSON(        { "id": "ZA-11-1 Walk to Wild Zone 1", "action": "walk_to_marker", "marker": "Wild Zone 1", "start": "wild-zone-1" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-11-2 Wild Zone 1", "story": { "before": 10, "after": 10, "quiet": 1200 } },)JSON" "\n"
+    R"JSON(        { "id": "ZA-11-2 Wild Zone 1", "story": { "before": 10, "after": 10, "quiet": 1200 }, "start": "wild-zone-1-entrance" },)JSON" "\n"
     R"JSON(        { "id": "ZA-11-3 Into Wild Zone 1", "macro": "ZA-11-3-Walk-to-Wild-Zone1#3.json" },)JSON" "\n"
     R"JSON(        { "id": "ZA-12-1 First catch", "macro": "ZA-12-1-Catch-Tutorial#1.json", "start": "first-catch" },)JSON" "\n"
     R"JSON(        { "id": "ZA-12-2 Bunnelby battle + catch", "action": "capture_battle", "start": "bunnelby" },)JSON" "\n"

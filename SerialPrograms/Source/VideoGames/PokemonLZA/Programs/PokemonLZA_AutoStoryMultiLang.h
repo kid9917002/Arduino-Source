@@ -129,6 +129,7 @@ public:
         Rooftop,            //  ZA-09
         PokemonCenterPC,    //  ZA-10
         WildZone1,          //  ZA-11
+        WildZone1Entrance,  //  ZA-11-2, at the Wild Zone 1 entrance (saved): story, then into the zone
         FirstCatch,         //  ZA-12-1
         BunnelbyCapture,    //  on the tutorial screen (ZA-12-2-掘掘兔戰鬥捕捉教學前)
         AfterBunnelby,      //  ZA-12-3, on the dialog after catching Bunnelby
