@@ -1188,6 +1188,7 @@ std::pair<double, double> AutoStoryMultiLang::navigate_by_minimap(
     //  once near the gate, look for the prompt before every step whatever
     //  the reading says.
     double best_distance = 1.0;
+    bool camera_reset_near = false;
     auto a_prompt_here = [&]() -> bool{
         if (!stop_on_a_prompt || best_distance >= 0.02){
             return false;
@@ -1241,6 +1242,15 @@ std::pair<double, double> AutoStoryMultiLang::navigate_by_minimap(
             return {stick_x, stick_y};
         }
         best_distance = std::min(best_distance, distance);
+        //  Near the gate, put the camera back behind the player once: after
+        //  a walk the camera can face the player from the front, with the
+        //  gate pillar filling half the screen (no "A Leave" to be seen).
+        if (stop_on_a_prompt && distance < 0.02 && !camera_reset_near){
+            camera_reset_near = true;
+            env.log("Near " + name + ": camera back behind the player (L).");
+            pbf_press_button(context, BUTTON_L, 160ms, 500ms);
+            continue;
+        }
         //  Near the target, the prompt is enough (it can show up 0.005
         //  away, just over the tolerance).
         if (a_prompt_here()){
@@ -4226,6 +4236,9 @@ void AutoStory::run_flow_action(
         const ImageFloatBox PROMPT_BOX(0.25, 0.0, 0.5, 0.85);
         //  No prompt yet: small steps on, then to either side (blocked by a
         //  fence or a pillar when coming from another side of the gate).
+        //  The camera first goes behind the player again (L), as the steps
+        //  are relative to it.
+        pbf_press_button(context, BUTTON_L, 160ms, 500ms);
         const double TURNS[] = {0, 90, -90, -90, 45, -45};
         double turned = 0;
         for (double turn : TURNS){
