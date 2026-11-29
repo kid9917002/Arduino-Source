@@ -117,11 +117,12 @@ public:
         EscapeBattleZone2,  //  ZA-03-3, on the dialog after the waitress battle
         EscapeBattleZone3,  //  ZA-03-4
         WalkIntoHotel,      //  ZA-04
-        HotelIntro,         //  ZA-05-0 .. ZA-05-2
-        HotelUpstairs,      //  ZA-05-3 .. ZA-05-6
-        HotelNight,         //  ZA-05-7
-        HotelMorning,       //  ZA-05-8
-        RollTutorial,       //  ZA-05-9 (the game saves after it)
+        HotelIntro,         //  ZA-05-0
+        HotelTalkToAZ,      //  ZA-05-1 .. ZA-05-2
+        HotelUpstairs,      //  ZA-05-3 .. ZA-05-4
+        HotelToBed,         //  ZA-05-5
+        HotelNight,         //  ZA-05-6 .. ZA-05-7
+        HotelMorning,       //  ZA-05-8 .. ZA-05-9 (the game saves after the roll tutorial)
         LeaveHotel,         //  ZA-05-10 .. ZA-06-1
         RivalBattle,        //  on the pre-battle screen (ZA-06-2-蓋伊戰鬥前)
         MapTutorial,        //  ZA-07, on the dialog after the rival battle

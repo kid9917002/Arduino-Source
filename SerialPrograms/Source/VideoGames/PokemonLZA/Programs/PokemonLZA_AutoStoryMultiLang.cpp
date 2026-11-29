@@ -161,41 +161,42 @@ AutoStoryMultiLang::AutoStoryMultiLang()
         "<b>Start From:</b><br>"
         "Which step to start at (Load save at a step / Continue from screen).",
         {
-            {StartPoint::CreateCharacter, "create-character", "ZA-00 Start the game + language (beginning, from Home)"},
-            {StartPoint::SelectCharacter, "select-character", "ZA-00 LOOKS screen (pick character)"},
-            {StartPoint::TrainStation,    "train-station",    "ZA-01 Train station"},
-            {StartPoint::ChasePancham,    "chase-pancham",    "ZA-02-0 Chase Pancham"},
-            {StartPoint::ChooseStarter,   "choose-starter",   "ZA-02-1 Choose starter"},
-            {StartPoint::FirstBattle,     "first-battle",     "ZA-02 First battle (pre-battle screen)"},
-            {StartPoint::BattleZone,      "battle-zone",      "ZA-03-0 Battle zone (after first battle)"},
-            {StartPoint::EscapeBattleZone,"escape-zone",      "ZA-03-1 Escape the battle zone"},
-            {StartPoint::WaitressBattle,  "waitress-battle",  "ZA-03-2 Waitress battle (pre-battle screen)"},
-            {StartPoint::EscapeBattleZone2, "escape-zone-2",  "ZA-03-3 Escape the battle zone 2 (after waitress battle)"},
-            {StartPoint::EscapeBattleZone3, "escape-zone-3",  "ZA-03-4 Escape the battle zone 3"},
-            {StartPoint::WalkIntoHotel,   "walk-into-hotel",  "ZA-04 Walk into Hotel Z"},
-            {StartPoint::HotelIntro,      "hotel-intro",      "ZA-05-0 Hotel Z intro / talk to AZ"},
-            {StartPoint::HotelUpstairs,   "hotel-upstairs",   "ZA-05-3 Elevator to 2F / room 202"},
-            {StartPoint::HotelNight,      "hotel-night",      "ZA-05-7 Night scene"},
-            {StartPoint::HotelMorning,    "hotel-morning",    "ZA-05-8 Next morning"},
-            {StartPoint::RollTutorial,    "roll-tutorial",    "ZA-05-9 Roll tutorial"},
-            {StartPoint::LeaveHotel,      "leave-hotel",      "ZA-05-10 Leave Hotel Z / walk to the rival (after the roll tutorial save)"},
-            {StartPoint::RivalBattle,     "urbain-battle",    "ZA-06-2 Rival (Urbain / Taunie) battle (pre-battle screen)"},
-            {StartPoint::MapTutorial,     "map-tutorial",     "ZA-07 Map tutorial (after the rival battle)"},
-            {StartPoint::RockScene,       "rock-scene",       "ZA-08 Rocks scene"},
-            {StartPoint::Rooftop,         "rooftop",          "ZA-09 Ladder / rooftop / jump down"},
-            {StartPoint::PokemonCenterPC, "pc",               "ZA-10 PC / Pokedex tutorial"},
-            {StartPoint::WildZone1,       "wild-zone-1",      "ZA-11 Walk to Wild Zone 1"},
-            {StartPoint::WildZone1Entrance, "wild-zone-1-entrance", "ZA-11-2 Wild Zone 1 entrance (story, then into the zone)"},
-            {StartPoint::FirstCatch,      "first-catch",      "ZA-12-1 First catch"},
-            {StartPoint::BunnelbyCapture, "bunnelby",         "ZA-12-2 Bunnelby (掘掘兔) battle + catch (tutorial screen)"},
-            {StartPoint::AfterBunnelby,   "after-bunnelby",   "ZA-12-3 After catching Bunnelby (做得好 dialog)"},
-            {StartPoint::CatchScatterbug, "scatterbug",       "ZA-12-4 Walk to + catch Scatterbug (粉蝶蟲)"},
-            {StartPoint::CatchWeedle,     "weedle",           "ZA-12-5 Walk to + catch Weedle (獨角蟲)"},
-            {StartPoint::LeaveWildZone,   "leave-wild-zone",  "ZA-12-6 Walk to the gate and leave Wild Zone 1"},
-            {StartPoint::WalkToLab,       "walk-to-lab",      "ZA-13-1 Walk to the lab and go in (outside Wild Zone 1)"},
-            {StartPoint::LabElevator,     "lab-elevator",     "ZA-13-2 Lab 1F: elevator to 3F (所長室)"},
-            {StartPoint::LabMable,         "lab-mable",         "ZA-13-3 Lab 3F: walk to Mable (茉蜜姬) at the \"!\""},
-            {StartPoint::ResearchMenu,    "research-menu",    "ZA-13-4 Next to Mable: open Mable's Research (茉蜜姬調查) (X, X, B)"},
+            {StartPoint::CreateCharacter, "create-character", "CH-00-1 Start the game + language (beginning, from Home)"},
+            {StartPoint::SelectCharacter, "select-character", "CH-00-2 LOOKS screen (pick character)"},
+            {StartPoint::TrainStation, "train-station", "CH-01 Train station"},
+            {StartPoint::ChasePancham, "chase-pancham", "CH-02-1 Chase Pancham"},
+            {StartPoint::ChooseStarter, "choose-starter", "CH-02-2 Choose starter"},
+            {StartPoint::FirstBattle, "first-battle", "CH-02-3 First battle (pre-battle screen)"},
+            {StartPoint::BattleZone, "battle-zone", "CH-03-1 Battle zone (after first battle)"},
+            {StartPoint::EscapeBattleZone, "escape-zone", "CH-03-2 Escape the battle zone"},
+            {StartPoint::WaitressBattle, "waitress-battle", "CH-03-3 Waitress battle (pre-battle screen)"},
+            {StartPoint::EscapeBattleZone2, "escape-zone-2", "CH-03-4 Escape the battle zone 2 (after waitress battle)"},
+            {StartPoint::EscapeBattleZone3, "escape-zone-3", "CH-03-5 Escape the battle zone 3"},
+            {StartPoint::WalkIntoHotel, "walk-into-hotel", "CH-04 Walk into Hotel Z"},
+            {StartPoint::HotelIntro, "hotel-intro", "CH-05-1 Hotel Z intro"},
+            {StartPoint::HotelTalkToAZ, "hotel-talk-to-az", "CH-05-2 Talk to AZ"},
+            {StartPoint::HotelUpstairs, "hotel-upstairs", "CH-05-3 Elevator to 2F / room 202"},
+            {StartPoint::HotelToBed, "hotel-to-bed", "CH-05-4 Room 202 to the bed"},
+            {StartPoint::HotelNight, "hotel-night", "CH-05-5 Night scene"},
+            {StartPoint::HotelMorning, "hotel-morning", "CH-05-6 Next morning / Roll tutorial"},
+            {StartPoint::LeaveHotel, "leave-hotel", "CH-06-1 Leave Hotel Z / walk to the rival (after the roll tutorial save)"},
+            {StartPoint::RivalBattle, "urbain-battle", "CH-06-2 Rival (Urbain / Taunie) battle (pre-battle screen)"},
+            {StartPoint::MapTutorial, "map-tutorial", "CH-06-3 Map tutorial (after the rival battle)"},
+            {StartPoint::RockScene, "rock-scene", "CH-06-4 Rocks scene"},
+            {StartPoint::Rooftop, "rooftop", "CH-06-5 Ladder / rooftop / jump down"},
+            {StartPoint::PokemonCenterPC, "pc", "CH-06-6 PC / Pokedex tutorial"},
+            {StartPoint::WildZone1, "wild-zone-1", "CH-07-1 Walk to Wild Zone 1"},
+            {StartPoint::WildZone1Entrance, "wild-zone-1-entrance", "CH-07-2 Wild Zone 1 entrance (story, then into the zone)"},
+            {StartPoint::FirstCatch, "first-catch", "CH-08-1 First catch"},
+            {StartPoint::BunnelbyCapture, "bunnelby", "CH-08-2 Bunnelby (掘掘兔) battle + catch (tutorial screen)"},
+            {StartPoint::AfterBunnelby, "after-bunnelby", "CH-08-3 After catching Bunnelby"},
+            {StartPoint::CatchScatterbug, "scatterbug", "CH-08-4 Walk to catch Scatterbug (粉蝶蟲)"},
+            {StartPoint::CatchWeedle, "weedle", "CH-08-5 Walk to catch Weedle (獨角蟲)"},
+            {StartPoint::LeaveWildZone, "leave-wild-zone", "CH-08-6 Walk to the gate and leave Wild Zone 1"},
+            {StartPoint::WalkToLab, "walk-to-lab", "CH-09-1 Walk to the lab and go in (outside Wild Zone 1)"},
+            {StartPoint::LabElevator, "lab-elevator", "CH-09-2 Lab 1F: elevator to 3F"},
+            {StartPoint::LabMable, "lab-mable", "CH-09-3 Lab 3F: walk to Mable (茉蜜姬)"},
+            {StartPoint::ResearchMenu, "research-menu", "CH-09-4 Next to Mable: open Mable's Research (茉蜜姬調查)"},
         },
         LockMode::LOCK_WHILE_RUNNING,
         StartPoint::CreateCharacter
@@ -3813,15 +3814,42 @@ const char* STORY_FLOW_FILE = "story_flow.json";
 //  Start From slugs, in the order of AutoStoryMultiLang::StartPoint. A step
 //  with "start": <slug> is where that choice starts.
 const char* START_SLUGS[] = {
-    "create-character", "select-character", "train-station", "chase-pancham",
-    "choose-starter", "first-battle", "battle-zone", "escape-zone",
-    "waitress-battle", "escape-zone-2", "escape-zone-3", "walk-into-hotel",
-    "hotel-intro", "hotel-upstairs", "hotel-night", "hotel-morning",
-    "roll-tutorial", "leave-hotel", "urbain-battle", "map-tutorial",
-    "rock-scene", "rooftop", "pc", "wild-zone-1", "wild-zone-1-entrance",
-    "first-catch", "bunnelby", "after-bunnelby", "scatterbug",
-    "weedle", "leave-wild-zone", "walk-to-lab", "lab-elevator",
-    "lab-mable", "research-menu",
+    "create-character",
+    "select-character",
+    "train-station",
+    "chase-pancham",
+    "choose-starter",
+    "first-battle",
+    "battle-zone",
+    "escape-zone",
+    "waitress-battle",
+    "escape-zone-2",
+    "escape-zone-3",
+    "walk-into-hotel",
+    "hotel-intro",
+    "hotel-talk-to-az",
+    "hotel-upstairs",
+    "hotel-to-bed",
+    "hotel-night",
+    "hotel-morning",
+    "leave-hotel",
+    "urbain-battle",
+    "map-tutorial",
+    "rock-scene",
+    "rooftop",
+    "pc",
+    "wild-zone-1",
+    "wild-zone-1-entrance",
+    "first-catch",
+    "bunnelby",
+    "after-bunnelby",
+    "scatterbug",
+    "weedle",
+    "leave-wild-zone",
+    "walk-to-lab",
+    "lab-elevator",
+    "lab-mable",
+    "research-menu",
 };
 static_assert(
     sizeof(START_SLUGS) / sizeof(START_SLUGS[0]) ==
@@ -3852,16 +3880,16 @@ const char* DEFAULT_STORY_FLOW =
     R"JSON(        { "id": "ZA-04-0 Hotel Z", "story": { "before": 10, "after": 10, "quiet": 1200 }, "start": "walk-into-hotel" },)JSON" "\n"
     R"JSON(        { "id": "ZA-04-1 Walk into Hotel Z", "macro": "ZA-04-1-Enter-Hotel-Z.json" },)JSON" "\n"
     R"JSON(        { "id": "ZA-05-0 Hotel Z intro", "story": { "before": 10, "after": 10, "quiet": 1200 }, "start": "hotel-intro" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-05-1 Talk to AZ 1", "macro": "ZA-05-1-Hotel-Z-Walk-to-AZ-Talk.json" },)JSON" "\n"
+    R"JSON(        { "id": "ZA-05-1 Talk to AZ 1", "macro": "ZA-05-1-Hotel-Z-Walk-to-AZ-Talk.json", "start": "hotel-talk-to-az" },)JSON" "\n"
     R"JSON(        { "id": "ZA-05-2 AZ", "story": { "before": 10, "after": 10, "quiet": 1200 } },)JSON" "\n"
     R"JSON(        { "id": "ZA-05-3 Elevator to 2F", "macro": "ZA-05-3-Hotel-Z-Elevator(1F-2F).json", "start": "hotel-upstairs" },)JSON" "\n"
     R"JSON(        { "id": "ZA-05-4 Room 202", "macro": "ZA-05-4-Hotel-Z-Enter-Room202.json" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-05-5 To the bed", "macro": "ZA-05-5-Hotel-Z-Room202-to-Bed.json" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-05-6 To the door", "macro": "ZA-05-6-Hotel-Z-Room202-to-Door.json" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-05-7 night", "story": { "before": 10, "after": 10, "quiet": 1200, "no_hud_wait": 60 }, "start": "hotel-night" },)JSON" "\n"
+    R"JSON(        { "id": "ZA-05-5 To the bed", "macro": "ZA-05-5-Hotel-Z-Room202-to-Bed.json", "start": "hotel-to-bed" },)JSON" "\n"
+    R"JSON(        { "id": "ZA-05-6 To the door", "macro": "ZA-05-6-Hotel-Z-Room202-to-Door.json", "start": "hotel-night" },)JSON" "\n"
+    R"JSON(        { "id": "ZA-05-7 night", "story": { "before": 10, "after": 10, "quiet": 1200, "no_hud_wait": 60 } },)JSON" "\n"
     R"JSON(        { "id": "ZA-05-8-1 Next morning: open the door", "macro": "ZA-05-8-1-Hotel-Z-Next-Morning-to-Door.json", "start": "hotel-morning" },)JSON" "\n"
     R"JSON(        { "id": "ZA-05-8-2 Walk to the elevator", "macro": "ZA-05-8-2-Hotel-Z-Elevator(2F-1F).json", "wait_hud": 20 },)JSON" "\n"
-    R"JSON(        { "id": "ZA-05-9 roll tutorial", "story": { "before": 10, "after": 10, "quiet": 1200 }, "start": "roll-tutorial" },)JSON" "\n"
+    R"JSON(        { "id": "ZA-05-9 roll tutorial", "story": { "before": 10, "after": 10, "quiet": 1200 } },)JSON" "\n"
     R"JSON(        { "id": "ZA-05-10 To the hotel door", "macro": "ZA-05-10-Hotel-Z-Leave-Hotel.json", "start": "leave-hotel" },)JSON" "\n"
     R"JSON(        { "id": "ZA-06-1 Walk to the rival", "macro": "ZA-06-1-Walk-to-Rival-Battle.json", "wait_hud": 20, "expect": "battle_challenge" },)JSON" "\n"
     R"JSON(        { "id": "Rival Battle", "action": "trainer_battle", "start": "urbain-battle" },)JSON" "\n"

@@ -57,9 +57,9 @@ std::string card_html(size_t index){
         return std::string("<b>New game</b><br>")
             + row("Game running", NO, "not needed")
             + row("Restarts the game", YES, "yes")
-            + row("Start From", NO, "not used (ZA-00)")
+            + row("Start From", NO, "not used (CH-00-1)")
             + row("Save data", YES, "must have none")
-            + row("Start steps", "<font>", "ZA-00");
+            + row("Start steps", "<font>", "CH-00-1");
     case StartModeOption::LOAD_SAVE:
         return std::string("<b>Load save at a step</b><br>")
             + row("Game running", NO, "not needed")
@@ -81,11 +81,11 @@ const char* description(size_t index){
     switch (index){
     case StartModeOption::NEW_GAME:
         return "Close the game, start it with the User Profile Position below and play the whole story "
-               "from a new save (ZA-00). The profile must have no save data.";
+               "from a new save (CH-00-1). The profile must have no save data.";
     case StartModeOption::LOAD_SAVE:
         return "Close the game, start it with the User Profile Position below, load the save "
                "and start at \"Start From\" once the overworld HUD is up. The game does not need to be running. "
-               "Pick the step the save loads at (e.g. ZA-05-10 after the roll tutorial save).";
+               "Pick the step the save loads at (e.g. CH-06-1 after the roll tutorial save).";
     default:
         return "The game is already running on the screen the \"Start From\" step starts from. Start right away.";
     }
