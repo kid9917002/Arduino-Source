@@ -1532,9 +1532,13 @@ bool overworld_hud(const ImageViewRGB32& screen){
                 int g = (pixel >>  8) & 0xff;
                 int b = (pixel >>  0) & 0xff;
                 total++;
+                //  Cyan, not just blue: g well above r. The blue-gray floor
+                //  of the Pokemon Center (174, 184, 211) filled both boxes
+                //  and read as the HUD in the Pokedex scene; the HUD's
+                //  light blue has g 40-90 above r.
                 bool hit = arrow
-                    ? (b >= 190 && g >= 150 && b >= r + 40)
-                    : (b >= 190 && g >= 160 && r >= 80 && r <= 210 && b >= r + 25);
+                    ? (b >= 190 && g >= 150 && b >= r + 40 && g >= r + 30)
+                    : (b >= 190 && g >= 160 && r >= 80 && r <= 210 && b >= r + 25 && g >= r + 30);
                 hits += hit ? 1 : 0;
             }
         }
