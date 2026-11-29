@@ -335,10 +335,12 @@ namespace{
 //  the game. Only the button is read.
 //  Returns the ring filled (0..1), or -1 if there is no prompt.
 double skip_prompt_filled(const ImageViewRGB32& screen){
-    const double cx = 0.7734 * (double)screen.width();
+    //  The prompt is right aligned: the button sits left of the text, so
+    //  its x depends on the language (0.7734 with the long French text).
+    //  Look along its row for it.
     const double cy = 0.1287 * (double)screen.height();
     const double unit = (double)screen.width() / 1920.0;
-    auto ring = [&](double radius, auto test){
+    auto ring = [&](double cx, double radius, auto test){
         int hits = 0;
         for (int i = 0; i < 24; i++){
             double a = 2 * 3.14159265358979 * i / 24;
@@ -352,12 +354,19 @@ double skip_prompt_filled(const ImageViewRGB32& screen){
         }
         return hits / 24.0;
     };
-    double white = ring(10, [](int r, int g, int b){ return r >= 190 && g >= 190 && b >= 190; });
-    double disk = ring(24, [](int r, int g, int b){ return r <= 110 && g <= 110 && b <= 130 && b >= r; });
-    if (white < 0.75 || disk < 0.75){
-        return -1;
+    auto is_white = [](int r, int g, int b){ return r >= 190 && g >= 190 && b >= 190; };
+    auto is_disk = [](int r, int g, int b){ return r <= 110 && g <= 110 && b <= 130 && b >= r; };
+    auto is_lime = [](int r, int g, int b){ return g >= 160 && r >= 110 && b <= 120 && g > r; };
+    const double x_end = 0.97 * (double)screen.width();
+    for (double cx = 0.55 * (double)screen.width(); cx < x_end; cx += 3 * unit){
+        //  Quick check first: the middle of the button is white or dark
+        //  (the "+"), right of it the disk is dark.
+        if (ring(cx, 10, is_white) < 0.75 || ring(cx, 24, is_disk) < 0.75){
+            continue;
+        }
+        return ring(cx, 38, is_lime);
     }
-    return ring(38, [](int r, int g, int b){ return g >= 160 && r >= 110 && b <= 120 && g > r; });
+    return -1;
 }
 
 //  Skip a video with +: tap + until the skip prompt shows (the video may
