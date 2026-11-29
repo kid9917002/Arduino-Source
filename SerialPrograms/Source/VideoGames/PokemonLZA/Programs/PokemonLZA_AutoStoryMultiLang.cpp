@@ -3824,7 +3824,6 @@ const char* DEFAULT_STORY_FLOW =
     R"JSON(        { "id": "ZA-05-8-2 Walk to the elevator", "macro": "ZA-05-8-2-Z飯店-走向電梯.json", "wait_hud": 20 },)JSON" "\n"
     R"JSON(        { "id": "ZA-05-9 roll tutorial", "story": { "before": 10, "after": 10, "quiet": 1200 }, "start": "roll-tutorial" },)JSON" "\n"
     R"JSON(        { "id": "ZA-05-10 To the hotel door", "macro": "ZA-05-10-Z飯店-翻滾教學結束走向ZA飯店門口.json", "start": "leave-hotel" },)JSON" "\n"
-    R"JSON(        { "id": "ZA-05-11 Leave the hotel", "macro": "ZA-05-11-Z飯店-出ZA飯店.json" },)JSON" "\n"
     R"JSON(        { "id": "ZA-06-1 Walk to the rival", "macro": "ZA-06-1-走向蓋伊對戰.json", "wait_hud": 20, "expect": "battle_challenge" },)JSON" "\n"
     R"JSON(        { "id": "Rival Battle", "action": "trainer_battle", "start": "urbain-battle" },)JSON" "\n"
     R"JSON(        { "id": "ZA-07 map tutorial", "story": { "before": 10, "after": 10, "quiet": 1200 }, "start": "map-tutorial" },)JSON" "\n"
