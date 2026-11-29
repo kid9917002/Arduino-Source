@@ -1147,7 +1147,9 @@ std::pair<double, double> AutoStoryMultiLang::navigate_by_minimap(
     double last_x = 0;
     double last_y = 0;
     int jumps = 0;
+    bool last_read_kept = false;    //  the last read_checked() gave the old position
     auto read_checked = [&](double& x, double& y, double& heading) -> bool{
+        last_read_kept = false;
         for (int c = 0; c < 2; c++){
             if (!read_state(x, y, heading)){
                 return false;
@@ -1177,6 +1179,7 @@ std::pair<double, double> AutoStoryMultiLang::navigate_by_minimap(
         );
         x = last_x;
         y = last_y;
+        last_read_kept = true;
         return true;
     };
 
@@ -1262,7 +1265,7 @@ std::pair<double, double> AutoStoryMultiLang::navigate_by_minimap(
         push_ms = std::max(150.0, std::min(push_ms, 1200.0));
         //  Close to the target: short steps, so a wrong speed estimate (a
         //  Switch 1 walks a bit differently) does not run past it.
-        if (distance < 0.012){
+        if (distance < 0.02){
             push_ms = std::min(push_ms, 400.0);
         }
         pbf_move_left_joystick(context, {stick_x, stick_y}, Milliseconds((int64_t)push_ms), 300ms);
@@ -1271,8 +1274,15 @@ std::pair<double, double> AutoStoryMultiLang::navigate_by_minimap(
         double new_x = 0;
         double new_y = 0;
         double new_heading = 0;
-        if (read_checked(new_x, new_y, new_heading)){
+        if (read_checked(new_x, new_y, new_heading) && !last_read_kept){
             double moved = std::sqrt((new_x - x) * (new_x - x) + (new_y - y) * (new_y - y));
+            //  Blocked right next to the gate (a fence or a pillar of it, when
+            //  coming from another side): close enough, the exit takes over.
+            if (moved < 0.0015 && push_ms >= 300 && stop_on_a_prompt && distance < 0.008){
+                env.log("Blocked " + std::to_string(distance) + " from " + name + ". Taking it as there.", COLOR_BLUE);
+                env.console.overlay().add_log("At " + name);
+                return {stick_x, stick_y};
+            }
             if (moved < 0.0015 && push_ms >= 300){
                 stuck++;
                 env.log("Barely moved. Trying to go around (" + std::to_string(stuck) + ").", COLOR_RED);
@@ -4211,17 +4221,25 @@ void AutoStory::run_flow_action(
     if (action == "leave_wild_zone"){
         send_program_status_notification(env, NOTIFICATION_STATUS_UPDATE, "Leaving Wild Zone 1.");
         std::pair<double, double> stick = navigate_by_minimap(
-            env, context, "Gate", GATE_SPOT_X, GATE_SPOT_Y, 0.004, true
+            env, context, "Gate", GATE_SPOT_X, GATE_SPOT_Y, 0.005, true
         );
         const ImageFloatBox PROMPT_BOX(0.25, 0.0, 0.5, 0.85);
-        for (int c = 0; c < 3; c++){
+        //  No prompt yet: small steps on, then to either side (blocked by a
+        //  fence or a pillar when coming from another side of the gate).
+        const double TURNS[] = {0, 90, -90, -90, 45, -45};
+        double turned = 0;
+        for (double turn : TURNS){
             context.wait_for_all_requests();
             ButtonWatcher prompt(COLOR_RED, ButtonType::ButtonA, PROMPT_BOX, &env.console.overlay());
             if (wait_until(env.console, context, 1000ms, {prompt}) == 0){
                 break;
             }
-            env.log("No exit prompt yet. Stepping toward the gate.");
-            pbf_move_left_joystick(context, {stick.first, stick.second}, 300ms, 300ms);
+            turned += turn;
+            double a = turned * 3.14159265358979 / 180.0;
+            double sx = stick.first * std::cos(a) + stick.second * std::sin(a);
+            double sy = -stick.first * std::sin(a) + stick.second * std::cos(a);
+            env.log("No exit prompt yet. Stepping toward the gate (turned " + std::to_string((int)turned) + ").");
+            pbf_move_left_joystick(context, {sx, sy}, 300ms, 300ms);
         }
         leave_wild_zone(env, context);
         return;
