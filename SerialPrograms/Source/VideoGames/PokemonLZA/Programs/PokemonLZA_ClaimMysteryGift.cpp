@@ -775,6 +775,8 @@ void ClaimMysteryGift::finish_receiving(
     context.wait_for(700ms);
     WallClock start = current_time();
     WallClock last_back = start - std::chrono::seconds(10);
+    WallClock last_message = start;
+    WallClock last_fallback = start;
     bool left = false;
     int seen = 0;
     while (current_time() - start < std::chrono::seconds(180)){
@@ -803,7 +805,25 @@ void ClaimMysteryGift::finish_receiving(
             context.wait_for(200ms);
             continue;
         }
-        pbf_press_button(context, BUTTON_A, 100ms, 600ms);
+        //  A only on a message box or a white window, never blind: a blind
+        //  A as the list came back received the next row too (2026-11-29
+        //  11:53, only Vivillon checked, another gift received with it).
+        //  Fallback: A every 2 s after 4 s with neither (an animation
+        //  that waits for A).
+        if (gift_list_message_open(snapshot) || white_card_open(snapshot)){
+            last_message = current_time();
+            pbf_press_button(context, BUTTON_A, 100ms, 600ms);
+            continue;
+        }
+        if (current_time() - last_message >= std::chrono::seconds(4) &&
+            current_time() - last_fallback >= std::chrono::seconds(2)
+        ){
+            last_fallback = current_time();
+            env.log("Receiving: nothing to answer for 4 s (A).");
+            pbf_press_button(context, BUTTON_A, 100ms, 600ms);
+            continue;
+        }
+        context.wait_for(200ms);
     }
     OperationFailedExceptionWithScreenshot::fire(
         ErrorReportMode::NO_ERROR_REPORT,
