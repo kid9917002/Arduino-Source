@@ -899,6 +899,9 @@ void ClaimMysteryGift::claim_via_internet(SingleSwitchProgramEnvironment& env, P
             if (row >= 0 && gift_list_arrow(snapshot, row)){
                 return;
             }
+            if (mystery_gift_menu_row(snapshot) >= 0){
+                return;
+            }
             if (gift_list_message_open(snapshot)){
                 env.log("Gift list: closing the message box (A).");
                 pbf_press_button(context, BUTTON_A, 100ms, 400ms);
@@ -983,15 +986,24 @@ void ClaimMysteryGift::claim_via_internet(SingleSwitchProgramEnvironment& env, P
                 context.wait_for(200ms);
             }
         }
+        //  Read the rows only once the green arrow is up: right after a
+        //  claim the list fades back in, and a frame from the fade has no
+        //  red dot on any row (2026-12-04, Japanese, M and Vivillon checked:
+        //  after M every row was read in the same frame as "received
+        //  already" and Vivillon was left).
+        close_list_message();
+        context.wait_for(300ms);
+        context.wait_for_all_requests();
         if (mystery_gift_menu_row(env.console.video().snapshot()) >= 0){
             env.log("Gift list: no gift left (back on the Mystery Gift menu).");
             break;
         }
-        if (row >= count_rows()){
+        const int rows = count_rows();
+        if (row >= rows){
             break;
         }
         if (!gift_row_unclaimed(env.console.video().snapshot(), row)){
-            env.log("List row " + std::to_string(row + 1) + ": received already (no red dot). Skipping.");
+            env.log("List row " + std::to_string(row + 1) + "/" + std::to_string(rows) + ": received already (no red dot). Skipping.");
             row++;
             continue;
         }
